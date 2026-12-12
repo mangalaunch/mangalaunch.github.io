@@ -1,39 +1,73 @@
-# MangaLaunch
+<p align="center">
+  <img src="assets/app-mark.png" width="88" alt="MangaLaunch">
+</p>
 
-**Your manga. Your rhythm.**
+<h1 align="center">MangaLaunch</h1>
 
-MangaLaunch brings manga, manhwa and webtoons into one personal reading space. Keep your favorite stories together, discover something new and pick up where you left off — on Windows or Android.
+<p align="center">
+  <a href="#русский">Русский</a> · <a href="#english">English</a>
+</p>
 
-## A library that feels like yours
+## Русский
 
-Organize titles into your own categories, keep track of what you are reading and save stories for later. Personal ratings, reading history and statistics help you follow your journey through every chapter.
+**Манга, манхва и вебтуны в одной читалке для Windows и Android.**
 
-## Read your way
+Начните главу за компьютером, продолжите с телефона и вернитесь к любимой истории с той же страницы. MangaLaunch объединяет личную библиотеку, подключаемые каталоги и читалку с настройками для каждого тайтла.
 
-Switch between page-by-page reading and continuous webtoon scrolling. Adjust the theme, zoom, reading direction and title-specific preferences to suit your screen and your habits. MangaLaunch remembers your current chapter and page, so you can return to the story without searching for your place.
+[Официальный сайт и демо](https://mangalaunch.github.io/?lang=ru) · [Гид по расширениям](https://mangalaunch.github.io/extensions.html?lang=ru)
 
-## Take your stories with you
+![Демонстрация библиотеки MangaLaunch на планшете](assets/ru_pad.webp)
 
-Download chapters ahead of time and read offline. Whether you are at home, on a commute or away from a reliable connection, saved chapters stay ready to read.
+### Что умеет MangaLaunch
 
-## Explore the catalogs you choose
+| Возможность | Как это работает |
+| --- | --- |
+| **Личная библиотека** | Собирайте тайтлы из разных источников, раскладывайте их по категориям, ставьте оценки и добавляйте главы в избранное. Подберите вид карточек, сохраните набор фильтров и возвращайтесь к нужной подборке. |
+| **Читалка под каждый тайтл** | Листайте мангу постранично или прокручивайте вебтун непрерывно. Настраивайте тему, масштаб и направление чтения. Приложение запоминает главу и страницу. |
+| **Подключаемые каталоги** | Устанавливайте расширения из репозитория или файла пакета, ищите тайтлы с фильтрами каталога и открывайте новые истории в рекомендациях. Вход в аккаунт доступен там, где его поддерживает источник. |
+| **Обновление и перенос тайтлов** | Проверяйте новые главы, обновляйте данные выбранных тайтлов за один запуск и переносите тайтлы между источниками. |
+| **История, статистика и трекеры** | Смотрите историю и статистику чтения, связывайте тайтлы с AniList или MyAnimeList и сохраняйте резервную копию библиотеки и настроек. |
 
-Connect optional extensions to browse different sources from one app. Search for titles, use each source's filters, explore recommendations and save your position in a catalog. Sign in to a source when it requires an account. Available content and features depend on the source.
+### MangaLaunch Premium
 
-## A little help with another language
+- **Чтение офлайн.** Скачивайте главы заранее и открывайте их без интернета.
+- **Синхронизация через Google Drive.** Выбирайте, какие данные переносить между устройствами, включая библиотеку, прогресс, историю и избранное. При конфликте можно просмотреть изменения и выбрать нужную версию.
+- **Перевод страниц.** Распознавание текста происходит на устройстве, и перевод отображается прямо в читалке на Android и Windows. Для перевода текста требуется подключение к интернету.
+- **Позиции в каталогах.** Сохраняйте место в выдаче источника и возвращайтесь к нему позже.
 
-The Android app offers page translation, helping you follow stories in another language while staying in the reader.
+В версиях с MangaLaunch Premium пробный период длится три дня с первого запуска приложения. Ключ можно ввести в разделе **Настройки → MangaLaunch Premium**. Доступность каталогов и глав зависит от подключённых источников.
 
-## Continue across devices
-
-Use your personal Google Drive to keep your library and reading progress in sync. Choose which parts of your reading life to share between devices, including categories, personal ratings, history, favorites and saved catalog positions. Backups and conflict handling help you stay in control of your data.
-
-## Keep your reading journey connected
-
-Connect AniList or MyAnimeList to track your progress in a service you already use. Your reading history and statistics also remain available inside MangaLaunch.
+[Политика конфиденциальности](https://mangalaunch.github.io/privacy.html?lang=ru) · [Условия использования](https://mangalaunch.github.io/terms.html?lang=ru) · [Связаться с нами](mailto:mangalaunch@proton.me)
 
 ---
 
-[Explore MangaLaunch](https://mangalaunch.github.io/) · [Extension authoring guide](https://mangalaunch.github.io/extensions.html)
+## English
 
-[Privacy Policy](https://mangalaunch.github.io/privacy.html) · [Terms of Service](https://mangalaunch.github.io/terms.html) · [Contact](mailto:mangalaunch@proton.me)
+**One reader for manga, manhwa and webtoons on Windows and Android.**
+
+Start a chapter on your PC, pick it up on your phone and return to the exact page you left. MangaLaunch brings together a personal library, catalogs you can connect and a reader you can tune for each title.
+
+[Official site and demo](https://mangalaunch.github.io/?lang=en) · [Extension guide](https://mangalaunch.github.io/extensions.html?lang=en)
+
+![MangaLaunch library demo on a phone](assets/en_phone.webp)
+
+### What you can do with MangaLaunch
+
+| Feature | How it works |
+| --- | --- |
+| **Personal library** | Collect titles from multiple sources, organize them into categories, leave ratings and favorite individual chapters. Pick a card layout and save filter combinations you want to use again. |
+| **A reader for every title** | Turn manga pages one at a time or scroll continuously through a webtoon. Set your theme, zoom and reading direction. MangaLaunch remembers your chapter and page. |
+| **Connect your own catalogs** | Install extensions from a repository or a package file, search with catalog-specific filters and discover new stories through recommendations. Sign in where a source supports accounts. |
+| **Refresh and migrate titles** | Check for new chapters, refresh selected titles in one run and move titles between sources. |
+| **History, statistics and trackers** | Review your reading history and statistics, link titles to AniList or MyAnimeList and back up your library and settings. |
+
+### MangaLaunch Premium
+
+- **Offline reading.** Download chapters in advance and open them without an internet connection.
+- **Google Drive sync.** Choose what to sync across devices, including your library, progress, history and favorites. Review conflicting changes and choose which version to keep.
+- **Page translation.** Text recognition runs on your device, and translations appear in the reader on Android and Windows. Translating the text requires an internet connection.
+- **Saved catalog positions.** Save your place while browsing a source and return to it later.
+
+Versions with MangaLaunch Premium include a three-day trial from the first time you open the app. Enter an activation key under **Settings → MangaLaunch Premium**. Catalog and chapter availability depends on the sources you connect.
+
+[Privacy Policy](https://mangalaunch.github.io/privacy.html?lang=en) · [Terms of Service](https://mangalaunch.github.io/terms.html?lang=en) · [Contact](mailto:mangalaunch@proton.me)
