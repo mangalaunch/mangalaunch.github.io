@@ -145,12 +145,13 @@ async (page) => {
   await page.locator('#extensions').scrollIntoViewIfNeeded();
   await page.locator('#extensions').screenshot({ path: 'output/playwright/extension-actions-mobile.png', animations: 'disabled' });
   await page.goto(base + 'index.html?lang=en');
-  check(await page.locator('a[data-public-link]').count() === 3, 'Configured public links replace all placeholders');
-  const releases = 'https://github.com/mangalaunch/MangaLaunch-Releases/releases';
-  for (const platform of ['windowsDownload', 'androidDownload']) {
-    check(await page.locator(`a[data-public-link="${platform}"]`).getAttribute('href') === releases, `${platform} opens GitHub Releases`);
+  check(await page.locator('a[data-public-link="telegram"]').count() === 1, 'Telegram replaces the placeholder');
+  for (const platform of ['windows', 'android']) {
+    const link = page.locator(`.download-platforms a[href*="platform=${platform}"]`);
+    const destination = new URL(await link.getAttribute('href'));
+    check(destination.pathname.endsWith('/download.html') && destination.searchParams.get('lang') === 'en',
+      `${platform} opens the download page in English`);
   }
-  check(await page.locator('.release-note').isHidden(), 'Published download destinations hide the placeholder note');
   check(await page.locator('.social-placeholder small').count() === 0, 'Connected Telegram hides Coming soon');
   await page.getByRole('button', { name:'RU', exact:true }).click();
   check(await page.locator('a[data-public-link="telegram"]').getAttribute('href') === 'https://t.me/+8wUsT3a0PiRkYTYy', 'Language keeps the Telegram invitation');

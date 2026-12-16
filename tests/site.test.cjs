@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const root = resolve(__dirname, '..');
 const read = name => readFileSync(resolve(root, name), 'utf8');
-const pages = ['index.html', 'extensions.html', 'privacy.html', 'terms.html'];
+const pages = ['index.html', 'extensions.html', 'privacy.html', 'terms.html', 'download.html'];
 const dictionaryContext = { window: {} };
 vm.runInNewContext(read('locales.js'), dictionaryContext);
 const messages = dictionaryContext.window.SITE_MESSAGES;
@@ -119,7 +119,7 @@ test('publication selects only public static files', () => {
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /path: _site/);
   assert.ok(!workflow.includes('cp -R . '));
-  for (const file of [...pages, 'styles.css', 'main.js', 'locales.js', 'i18n.js', 'site-config.js', 'links.js', '.nojekyll']) {
+  for (const file of [...pages, 'styles.css', 'main.js', 'locales.js', 'i18n.js', 'site-config.js', 'links.js', 'download.js', '.nojekyll']) {
     assert.ok(workflow.includes(file));
     assert.ok(existsSync(resolve(root, file)));
   }
@@ -144,9 +144,9 @@ test('public destinations are optional, validate HTTPS and preserve translated c
   const makePlaceholder = key => ({dataset: {publicLink:key}, className:'placeholder', childNodes:[{text:'content'}],
     replaceWith(link) { this.link=link; }});
   for (const value of [null, '', '/relative', 'http://example.org', 'javascript:alert(1)', 'https://user:pass@example.org', 'https://example.org/releases']) {
-    const placeholder=makePlaceholder('windowsDownload');
-    const context={URL, window:{SITE_LINKS:{windowsDownload:value}}, document:{
-      querySelectorAll(){return [placeholder];},querySelector(){return null;},
+    const placeholder=makePlaceholder('telegram');
+    const context={URL, window:{SITE_LINKS:{telegram:value}}, document:{
+      querySelectorAll(){return [placeholder];},
       createElement(){return {dataset:{},append(...children){this.children=children;},querySelector(){return null;}};},
     }};
     vm.runInNewContext(read('links.js'),context);
@@ -155,12 +155,52 @@ test('public destinations are optional, validate HTTPS and preserve translated c
   }
 });
 
-test('the site uses the published Telegram invitation and app release page', () => {
+test('the site uses the published Telegram invitation', () => {
   const context = { window: {} };
   vm.runInNewContext(read('site-config.js'), context);
-  const { telegram, windowsDownload, androidDownload } = context.window.SITE_LINKS;
-  const releases = 'https://github.com/mangalaunch/MangaLaunch-Releases/releases';
-  assert.equal(telegram, 'https://t.me/+8wUsT3a0PiRkYTYy');
-  assert.equal(windowsDownload, releases);
-  assert.equal(androidDownload, releases);
+  assert.equal(context.window.SITE_LINKS.telegram, 'https://t.me/+8wUsT3a0PiRkYTYy');
+});
+
+test('both manual download links point to named assets in the latest stable release', () => {
+  const html = read('download.html');
+  const latest = 'https://github.com/mangalaunch/MangaLaunch-Releases/releases/latest/download/';
+  assert.ok(html.includes(`id="download-windows" class="button button-dark" href="${latest}mangalaunch-windows.zip"`));
+  assert.ok(html.includes(`id="download-android" class="button button-dark" href="${latest}mangalaunch-universal.apk"`));
+});
+
+test('automatic download chooses one matching file and leaves other platforms to manual selection', () => {
+  const cases = [
+    { agent: 'Windows NT 10.0; Win64; x64', expected: 'windows' },
+    { agent: 'Linux; Android 15', expected: 'android' },
+    { hint: 'Android', agent: 'X11; Linux x86_64', expected: 'android' },
+    { agent: 'iPhone; CPU iPhone OS', expected: null },
+    { agent: 'Windows Phone 10.0; Android 6.0', expected: null },
+    { agent: 'Windows NT 10.0', query: '?platform=android', expected: 'android' },
+    { agent: 'Macintosh', query: '?platform=windows', expected: 'windows' },
+    { agent: 'Macintosh', query: '?platform=unknown', expected: null },
+  ];
+  for (const { agent, hint, query = '', expected } of cases) {
+    const clicked = [];
+    let onLoad;
+    const status = { hidden: true };
+    const cards = ['windows', 'android'].map(id => ({ id, classList: { add() {} } }));
+    const options = { prepend(card) { cards.splice(cards.indexOf(card), 1); cards.unshift(card); } };
+    const elements = {
+      windows: cards[0], android: cards[1], 'download-status': status,
+      'download-windows': { click() { clicked.push('windows'); } },
+      'download-android': { click() { clicked.push('android'); } },
+    };
+    vm.runInNewContext(read('download.js'), {
+      URLSearchParams, location: { search: query },
+      navigator: { userAgent: agent, userAgentData: hint ? { platform: hint } : undefined },
+      document: { getElementById: id => elements[id], querySelector: () => options },
+      window: { addEventListener(event, callback) { if (event === 'load') onLoad = callback; } },
+      setTimeout(callback) { callback(); },
+    });
+    assert.deepEqual(clicked, []);
+    onLoad?.();
+    assert.deepEqual(clicked, expected ? [expected] : [], agent);
+    assert.equal(status.hidden, !expected, agent);
+    if (expected) assert.equal(cards[0].id, expected);
+  }
 });

@@ -15,6 +15,3 @@ document.querySelectorAll('[data-public-link]').forEach(placeholder => {
   link.querySelector('small')?.remove();
   placeholder.replaceWith(link);
 });
-if (['windowsDownload', 'androidDownload'].every(key => document.querySelector(`a[data-public-link="${key}"]`))) {
-  document.querySelector('.release-note')?.setAttribute('hidden', '');
-}
