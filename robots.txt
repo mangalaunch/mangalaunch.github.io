@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mangalaunch.github.io/sitemap.xml
+Sitemap: https://mangalaunch.rokkidesign.com/sitemap.xml

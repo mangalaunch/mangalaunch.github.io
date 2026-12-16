@@ -4,7 +4,7 @@ const { readFileSync, existsSync } = require('node:fs');
 const { resolve } = require('node:path');
 
 const root = resolve(__dirname, '..');
-const origin = 'https://mangalaunch.github.io/';
+const origin = 'https://mangalaunch.rokkidesign.com/';
 const pages = ['index.html', 'extensions.html', 'privacy.html', 'terms.html', 'download.html'];
 
 function metadata(file) {
