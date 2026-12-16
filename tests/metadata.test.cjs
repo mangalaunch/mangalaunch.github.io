@@ -21,6 +21,16 @@ function metadata(file) {
   return { head, tags };
 }
 
+test('the sitemap lists each canonical page and is discoverable in robots.txt', () => {
+  const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8');
+  const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
+  const canonicalUrls = pages.map(file => metadata(file).tags.get('og:url'));
+  assert.deepEqual(locations.sort(), canonicalUrls.sort());
+
+  const robots = readFileSync(resolve(root, 'robots.txt'), 'utf8');
+  assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${origin}sitemap.xml`));
+});
+
 test('social crawlers receive complete static metadata for each page without running scripts', () => {
   for (const file of pages) {
     const { head, tags } = metadata(file);

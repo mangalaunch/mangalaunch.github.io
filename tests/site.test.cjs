@@ -119,7 +119,7 @@ test('publication selects only public static files', () => {
   assert.match(workflow, /id-token: write/);
   assert.match(workflow, /path: _site/);
   assert.ok(!workflow.includes('cp -R . '));
-  for (const file of [...pages, 'styles.css', 'main.js', 'locales.js', 'i18n.js', 'site-config.js', 'links.js', 'download.js', '.nojekyll']) {
+  for (const file of [...pages, 'styles.css', 'main.js', 'locales.js', 'i18n.js', 'site-config.js', 'links.js', 'download.js', 'sitemap.xml', 'robots.txt', '.nojekyll']) {
     assert.ok(workflow.includes(file));
     assert.ok(existsSync(resolve(root, file)));
   }
