@@ -7,7 +7,6 @@ async (page) => {
   await page.goto(base + 'index.html?lang=en');
   check(await page.locator('html').getAttribute('lang') === 'en', 'English page');
   check(await page.locator('.hero h1').innerText() === 'Your manga.\nYour rhythm.', 'English headline');
-  check(await page.locator('.social-placeholder').isDisabled(), 'Telegram is a placeholder');
   await page.getByRole('link', { name: 'Watch the demo', exact: true }).click();
   check(new URL(page.url()).hash === '#demo', 'Hero links to the video demo');
   const demo = page.locator('#demo');
@@ -145,15 +144,16 @@ async (page) => {
   await page.screenshot({ path: 'output/playwright/landing-mobile.png', animations: 'disabled' });
   await page.locator('#extensions').scrollIntoViewIfNeeded();
   await page.locator('#extensions').screenshot({ path: 'output/playwright/extension-actions-mobile.png', animations: 'disabled' });
-  await page.route('**/site-config.js', route => route.fulfill({ contentType:'text/javascript',
-    body:'window.SITE_LINKS={windowsDownload:"https://example.org/windows",androidDownload:"https://example.org/android",telegram:"https://t.me/example"};' }));
   await page.goto(base + 'index.html?lang=en');
   check(await page.locator('a[data-public-link]').count() === 3, 'Configured public links replace all placeholders');
+  const releases = 'https://github.com/mangalaunch/MangaLaunch-Releases/releases';
+  for (const platform of ['windowsDownload', 'androidDownload']) {
+    check(await page.locator(`a[data-public-link="${platform}"]`).getAttribute('href') === releases, `${platform} opens GitHub Releases`);
+  }
   check(await page.locator('.release-note').isHidden(), 'Published download destinations hide the placeholder note');
   check(await page.locator('.social-placeholder small').count() === 0, 'Connected Telegram hides Coming soon');
   await page.getByRole('button', { name:'RU', exact:true }).click();
-  check(await page.locator('a[data-public-link="telegram"]').getAttribute('href') === 'https://t.me/example', 'Language keeps configured destinations');
-  await page.unroute('**/site-config.js');
+  check(await page.locator('a[data-public-link="telegram"]').getAttribute('href') === 'https://t.me/+8wUsT3a0PiRkYTYy', 'Language keeps the Telegram invitation');
   check(errors.length === 0, `Browser errors: ${errors.join('; ')}`);
   page.off('pageerror', onError);
   return { status: 'passed', speechContrast: contrast.toFixed(2), languages: 2, viewportWidths: [320,390,768,1024,1440], browserErrors: errors };

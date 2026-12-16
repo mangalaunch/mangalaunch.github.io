@@ -58,10 +58,8 @@ test('guide includes source, filter, authentication and signed publication contr
   assert.ok(schema.properties.sources);
 });
 
-test('download and social placeholders do not invent public destinations', () => {
+test('landing page includes the Google Drive sync section', () => {
   const html = read('index.html');
-  assert.match(html, /class="social-placeholder"[^>]*disabled|disabled[^>]*class="social-placeholder"/);
-  assert.doesNotMatch(html, /href="https?:\/\/(?:t\.me|telegram\.me)/);
   assert.ok(html.includes('id="sync"'));
   assert.ok(html.includes('Google Drive'));
 });
@@ -155,7 +153,14 @@ test('public destinations are optional, validate HTTPS and preserve translated c
     assert.equal(Boolean(placeholder.link), value==='https://example.org/releases', String(value));
     if(placeholder.link){assert.equal(placeholder.link.href,value);assert.equal(placeholder.link.children[0],placeholder.childNodes[0]);}
   }
-  const defaults={window:{}};
-  vm.runInNewContext(read('site-config.js'),defaults);
-  assert.ok(Object.values(defaults.window.SITE_LINKS).every(value=>value===null));
+});
+
+test('the site uses the published Telegram invitation and app release page', () => {
+  const context = { window: {} };
+  vm.runInNewContext(read('site-config.js'), context);
+  const { telegram, windowsDownload, androidDownload } = context.window.SITE_LINKS;
+  const releases = 'https://github.com/mangalaunch/MangaLaunch-Releases/releases';
+  assert.equal(telegram, 'https://t.me/+8wUsT3a0PiRkYTYy');
+  assert.equal(windowsDownload, releases);
+  assert.equal(androidDownload, releases);
 });
